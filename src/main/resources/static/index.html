@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Name Concatenation</title>
+  </head>
+  <body>
+    <h2>Enter Your Name</h2>
+
+    <input
+      type="text"
+      id="firstName"
+      placeholder="First Name"
+      required
+    /><br /><br />
+    <input
+      type="text"
+      id="lastName"
+      placeholder="Last Name"
+      required
+    /><br /><br />
+    <button onclick="submitName()">Submit</button>
+
+    <h3 id="result"></h3>
+  </body>
+
+  <script>
+    function submitName() {
+      const firstName = document.getElementById("firstName").value;
+      const lastName = document.getElementById("lastName").value;
+
+      fetch("/api/fullname", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ firstName, lastName })
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          document.getElementById("result").innerText = data.fullName;
+        })
+        .catch((error) => {
+          console.error("Error: ", error);
+          document.getElementById("result").innerText = "Error sending request";
+        });
+    }
+  </script>
+</html>
